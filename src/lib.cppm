@@ -244,7 +244,7 @@ concept VisitMapFor = TraversalGraph<G> && requires(Visit& visit, typename G::No
 };
 
 template<TraversalGraph G, VisitMapFor<G> Visit>
-class TryBfs : public rstd::DefaultInClass<TryBfs<G, Visit>, rstd::iter::Iterator> {
+class TryBfs : public rstd::iter::Iterator::Members<TryBfs<G, Visit>> {
     using Node  = typename G::NodeId;
     using Error = typename G::Error;
     G                                    graph_;
@@ -298,7 +298,7 @@ auto bfs(G graph, slice<typename G::NodeId> roots, Visit visit)
 }
 
 template<TraversalGraph G, VisitMapFor<G> Visit>
-class TryDfs : public rstd::DefaultInClass<TryDfs<G, Visit>, rstd::iter::Iterator> {
+class TryDfs : public rstd::iter::Iterator::Members<TryDfs<G, Visit>> {
     using Node  = typename G::NodeId;
     using Error = typename G::Error;
     struct Frame {
@@ -396,7 +396,7 @@ public:
 };
 
 template<IndexedGraph G>
-class Bfs : public rstd::DefaultInClass<Bfs<G>, rstd::iter::Iterator> {
+class Bfs : public rstd::iter::Iterator::Members<Bfs<G>> {
     using Inner = TryBfs<CheckedIndexedGraph<G>, DenseVisitMap>;
     Inner inner_;
     explicit Bfs(Inner inner): inner_(rstd::move(inner)) {}
@@ -420,7 +420,7 @@ auto bfs(G graph, slice<usize> roots) -> Result<Bfs<G>> {
 }
 
 template<IndexedGraph G>
-class Dfs : public rstd::DefaultInClass<Dfs<G>, rstd::iter::Iterator> {
+class Dfs : public rstd::iter::Iterator::Members<Dfs<G>> {
     using Inner = TryDfs<CheckedIndexedGraph<G>, DenseVisitMap>;
     Inner inner_;
     explicit Dfs(Inner inner): inner_(rstd::move(inner)) {}
